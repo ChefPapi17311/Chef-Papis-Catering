@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Papi's Catering | Premium Catering Services & Weekly Meal Delivery</title>
+  <meta name="description" content="Chef Papi's Catering - Professional catering for weddings, events, and corporate functions. Plus weekly meal delivery on Tasty Tuesday and Foodie Friday!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #D4AF37;
+      --primary-dark: #B8941F;
+      --secondary: #8B1538;
+      --accent: #C41E3A;
+      --tasty-tuesday: #DC143C;
+      --foodie-friday: #4ECDC4;
+      --light: #F8F6F1;
+      --white: #FFFFFF;
+      --gray: #6B7280;
+      --success: #10B981;
+      --error: #EF4444;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--secondary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--white);
+      padding: 1.5rem 0;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+
+    /* Hero Section - Catering Focus */
+    .hero {
+      background: linear-gradient(135deg, rgba(139, 21, 56, 0.95), rgba(196, 30, 58, 0.9)), 
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23D4AF37" width="1200" height="600"/></svg>');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 8rem 2rem 6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.2) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.8s ease-out;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      margin-bottom: 3rem;
+      opacity: 0.95;
+      animation: fadeInUp 0.8s ease-out 0.2s backwards;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.4s backwards;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--secondary);
+      border: none;
+      padding: 1.25rem 3rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-lg);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--secondary);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 3px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .service-icon {
+      font-size: 4.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+
+    .service-card p {
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* Photo Gallery - Horizontal Scrolling */
+    .horizontal-scroll-wrapper {
+      position: relative;
+      margin-top: 3rem;
+    }
+
+    .horizontal-scroll-gallery {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 2rem 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) var(--light);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .horizontal-scroll-gallery::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .horizontal-scroll-gallery::-webkit-scrollbar-track {
+      background: var(--light);
+      border-radius: 10px;
+    }
+
+    .horizontal-scroll-gallery::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .horizontal-scroll-gallery::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    .gallery-photo {
+      flex: 0 0 400px;
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary);
+      color: var(--secondary);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      z-index: 10;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .scroll-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .scroll-left {
+      left: -25px;
+    }
+
+    .scroll-right {
+      right: -25px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-photo {
+        flex: 0 0 300px;
+        height: 300px;
+      }
+
+      .scroll-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+      }
+
+      .scroll-left {
+        left: 0;
+      }
+
+      .scroll-right {
+        right: 0;
+      }
+    }
+
+    /* About Section */
+    #about {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 500px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-text h2 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    /* Weekly Meals Section */
+    .weekly-meals {
+      background: var(--light);
+    }
+
+    .meal-days-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .meal-day-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+
+    .meal-day-card:hover {
+      transform: scale(1.02);
+    }
+
+    .meal-day-header {
+      padding: 2.5rem;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+    }
+
+    .meal-day-header.tasty-tuesday {
+      background: linear-gradient(135deg, var(--tasty-tuesday), #FF5C5C);
+    }
+
+    .meal-day-header.foodie-friday {
+      background: linear-gradient(135deg, var(--foodie-friday), #6FE7DD);
+    }
+
+    .meal-day-header h3 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .meal-date {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .order-deadline {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .meal-day-content {
+      padding: 2.5rem;
+    }
+
+    .meal-items {
+      margin-bottom: 2rem;
+    }
+
+    .meal-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: var(--light);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .meal-item-icon {
+      font-size: 2rem;
+      margin-right: 1rem;
+    }
+
+    .meal-item-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 1.25rem;
+      font-size: 1.2rem;
+    }
+
+    .order-btn.tuesday {
+      background: var(--tasty-tuesday);
+      color: var(--white);
+    }
+
+    .order-btn.tuesday:hover {
+      background: #FF5252;
+    }
+
+    .order-btn.friday {
+      background: var(--foodie-friday);
+      color: var(--white);
+    }
+
+    .order-btn.friday:hover {
+      background: #3DBDB5;
+    }
+
+    /* Order Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+      overflow-y: auto;
+      padding: 2rem 0;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 20px;
+      max-width: 700px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+      margin: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      float: right;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--gray);
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .modal-title {
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin: 1rem 0 2rem;
+      clear: both;
+    }
+
+    /* Form Styling */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #E5E7EB;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: var(--light);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      flex: 1;
+    }
+
+    .radio-item:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--primary);
+    }
+
+    .radio-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 0.75rem;
+      cursor: pointer;
+    }
+
+    .radio-item label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .price-display {
+      background: var(--light);
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin: 1.5rem 0;
+      border: 2px solid var(--primary);
+    }
+
+    .price-label {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Alert Messages */
+    .alert {
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      animation: slideDown 0.5s ease;
+    }
+
+    .alert-success {
+      background: #D1FAE5;
+      color: #065F46;
+      border: 2px solid var(--success);
+    }
+
+    .alert-error {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 2px solid var(--error);
+    }
+
+    .alert-warning {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reviews Section */
+    #reviews {
+      background: var(--light);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .review-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .review-stars {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* FAQ Section */
+    .faq-item {
+      background: var(--light);
+      padding: 2rem;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .faq-answer {
+      color: var(--gray);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* Payment Modal */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .payment-method {
+      background: var(--light);
+      padding: 2rem 1rem;
+      border-radius: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid transparent;
+    }
+
+    .payment-method:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .payment-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .payment-method h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+
+    .payment-method p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .payment-method.selected {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary);
+      color: var(--white);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+
+    footer a:hover {
+      opacity: 0.8;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .meal-days-container {
+        grid-template-columns: 1fr;
+      }
+
+      .radio-group {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 5rem 1.5rem 4rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .modal-content {
+        padding: 2rem 1.5rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      border: 3px solid rgba(212, 175, 55, 0.1);
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 2rem auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Floating SMS Button */
+    .sms-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+      text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+
+    .sms-float:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @media (max-width: 768px) {
+      .sms-float {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Floating SMS Button -->
+  <a href="sms:+15551234567?&body=Hi%20Chef%20Papi!%20I'd%20like%20to%20place%20an%20order" class="sms-float" title="Text us to order">
+    💬
+  </a>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Chef Papi's Catering</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#weekly-meals">Weekly Meals</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#catering">Book Catering</a></li>
+      </ul>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section - Catering Focus -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Premium Catering Services</h1>
+      <p class="hero-subtitle">Elevating your events with exceptional cuisine. From intimate gatherings to grand celebrations, we bring culinary excellence to every occasion.</p>
+      <div class="hero-cta">
+        <a href="#catering" class="btn">Book Catering Event</a>
+        <a href="#weekly-meals" class="btn btn-secondary">Order Weekly Meals</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Professional catering and meal services tailored to your needs</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">💍</span>
+          <h3>Wedding Catering</h3>
+          <p>Create unforgettable memories with our exquisite wedding catering services. Custom menus designed to reflect your unique love story.</p>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-icon">🎉</span>
+          <h3>Event Catering</h3>
+          <p>From corporate functions to milestone celebrations, we deliver exceptional cuisine that impresses your guests and elevates your event.</p>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-icon">🍽️</span>
+          <h3>Private Chef Services</h3>
+          <p>Experience restaurant-quality dining in the comfort of your home. Personal chef services for intimate dinners and special occasions.</p>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-icon">🥗</span>
+          <h3>Meal Prep</h3>
+          <p>Healthy, delicious meals prepared fresh and ready for your week. Perfect for busy professionals and health-conscious individuals.</p>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-icon">🍕</span>
+          <h3>Weekly Meal Service</h3>
+          <p>Order from our rotating weekly menu on Tasty Tuesday and Foodie Friday. Fresh, homemade meals delivered to your door.</p>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-icon">🏢</span>
+          <h3>Corporate Catering</h3>
+          <p>Impress clients and energize your team with our professional corporate catering services for meetings, conferences, and events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Culinary Creations</h2>
+        <p class="section-subtitle">Real food, real flavors, real satisfaction</p>
+      </div>
+      
+      <div class="horizontal-scroll-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollGallery('left')" aria-label="Scroll left">‹</button>
+        <div class="horizontal-scroll-gallery" id="photoGallery"></div>
+        <button class="scroll-btn scroll-right" onclick="scrollGallery('right')" aria-label="Scroll right">›</button>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <p style="color: var(--gray); font-size: 1.1rem; margin-bottom: 1rem;">Follow us for daily food inspiration!</p>
+        <div style="display: flex; justify-content: center; gap: 1.5rem;">
+          <a href="https://instagram.com/chefpapiscatering" target="_blank" style="font-size: 2rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📸</a>
+          <a href="https://tiktok.com/@chefpapiscatering" target="_blank" style="font-size: 2rem; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🎵</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-image">
+          👨‍🍳
+        </div>
+        <div class="about-text">
+          <h2>Meet Chef Papi</h2>
+          <p>A <strong>self-taught chef</strong> with over 15 years of culinary passion, Chef Papi brings authentic flavors and genuine love to every dish. What started as cooking family recipes has blossomed into a thriving catering business built on a simple philosophy: real food, made right.</p>
+          <p><strong>Everything made from scratch</strong> using <strong>all natural ingredients with no preservatives</strong>. From the marinades to the sauces, every component is carefully crafted by hand. Chef Papi believes that the best meals come from the freshest ingredients and time-honored cooking techniques—no shortcuts, no compromises.</p>
+          <p>Trained through experience, experimentation, and a relentless commitment to excellence, Chef Papi has mastered the art of creating memorable dining experiences. Whether it's a grand wedding reception, an intimate dinner party, or your weekly meal delivery, you can trust that every dish is prepared with the same care, attention to detail, and genuine hospitality that has made Chef Papi's Catering a trusted name in the community.</p>
+          <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(212, 175, 55, 0.1); border-radius: 10px; border-left: 4px solid var(--primary);">
+            <p style="font-weight: 600; margin: 0;">✨ Our Promise:</p>
+            <p style="margin: 0.5rem 0 0 0;">All natural ingredients • No preservatives • Everything made from scratch • Cooked with love</p>
+          </div>
+          <a href="#catering" class="btn" style="margin-top: 1.5rem;">Let's Work Together</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Meals Section -->
+  <section id="weekly-meals" class="weekly-meals">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Weekly Meal Service</h2>
+        <p class="section-subtitle">Order delicious homemade meals for Tasty Tuesday or Foodie Friday</p>
+      </div>
+      
+      <div class="meal-days-container">
+        <!-- Tasty Tuesday -->
+        <div class="meal-day-card">
+          <div class="meal-day-header tasty-tuesday">
+            <h3>🌮 Tasty Tuesday</h3>
+            <p class="meal-date">February 17, 2026</p>
+            <div class="order-deadline" id="tuesdayDeadline">⏰ Order by Feb 14</div>
+          </div>
+          <div class="meal-day-content">
+            <div class="meal-items">
+              <div class="meal-item">
+                <span class="meal-item-icon">🍗</span>
+                <span class="meal-item-name">Honey Old Bay Wings</span>
+              </div>
+              <div class="meal-item">
+                <span class="meal-item-icon">🧀</span>
+                <span class="meal-item-name">5 Cheese Mac & Cheese</span>
+              </div>
+              <div class="meal-item">
+                <span class="meal-item-icon">🥬</span>
+                <span class="meal-item-name">Your Choice: Cabbage or Green Beans</span>
+              </div>
+            </div>
+            <button class="btn order-btn tuesday" onclick="openOrderModal('tuesday')" id="tuesdayOrderBtn">
+              Order for Tasty Tuesday - $20
+            </button>
+          </div>
+        </div>
+
+        <!-- Foodie Friday -->
+        <div class="meal-day-card">
+          <div class="meal-day-header foodie-friday">
+            <h3>🍽️ Foodie Friday</h3>
+            <p class="meal-date">February 20, 2026</p>
+            <div class="order-deadline" id="fridayDeadline">⏰ Order by Feb 17</div>
+          </div>
+          <div class="meal-day-content">
+            <div class="meal-items">
+              <div class="meal-item">
+                <span class="meal-item-icon">🍗</span>
+                <span class="meal-item-name">Honey Old Bay Wings</span>
+              </div>
+              <div class="meal-item">
+                <span class="meal-item-icon">🧀</span>
+                <span class="meal-item-name">5 Cheese Mac & Cheese</span>
+              </div>
+              <div class="meal-item">
+                <span class="meal-item-icon">🥬</span>
+                <span class="meal-item-name">Your Choice: Cabbage or Green Beans</span>
+              </div>
+            </div>
+            <button class="btn order-btn friday" onclick="openOrderModal('friday')" id="fridayOrderBtn">
+              Order for Foodie Friday - $20
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What People Are Saying</h2>
+        <p class="section-subtitle">Don't just take our word for it</p>
+      </div>
+      
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Chef Papi catered our wedding and it was absolutely phenomenal! Every guest raved about the food. The presentation was beautiful and the flavors were incredible. Highly recommend!"</p>
+          <p class="review-author">— Sarah & Michael</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"I order from Foodie Friday every week and I'm never disappointed. The portions are generous, everything is always fresh, and the flavors are on point. Best meal service around!"</p>
+          <p class="review-author">— Jennifer T.</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Professional, delicious, and reliable. Chef Papi catered our corporate event for 150 people and everyone was impressed. Will definitely be using these services again!"</p>
+          <p class="review-author">— Marcus D.</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"The Honey Old Bay Wings are to die for! I've been ordering Tasty Tuesday meals for months now and Chef Papi never misses. The mac and cheese is pure comfort food heaven."</p>
+          <p class="review-author">— Tasha R.</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Chef Papi made our daughter's baby shower unforgettable. The food was amazing, the service was impeccable, and the presentation was stunning. Worth every penny!"</p>
+          <p class="review-author">— Gloria & Family</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"As a busy professional, the meal prep service has been a game changer. Healthy, delicious meals that save me time and money. Chef Papi's attention to dietary needs is impressive!"</p>
+          <p class="review-author">— David L.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know</p>
+      </div>
+      
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="faq-item">
+          <h3 class="faq-question">📦 How do I receive my weekly meals?</h3>
+          <p class="faq-answer">Meals are delivered directly to your address on the scheduled day (Tuesday or Friday). We'll notify you when your order is out for delivery!</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">⏰ What if I miss the order deadline?</h3>
+          <p class="faq-answer">Orders must be placed 3 days before the delivery date to ensure freshness and proper preparation. If you miss the deadline, you can order for the following week!</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">🍽️ What's the portion size?</h3>
+          <p class="faq-answer">Each meal is generously portioned to satisfy one hungry adult. Most customers find our portions to be very filling!</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">🥜 Can you accommodate dietary restrictions?</h3>
+          <p class="faq-answer">Yes! Please note any allergies or dietary restrictions in the special instructions when ordering. For catering events, we can create custom menus to accommodate all dietary needs.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">💳 How do I pay?</h3>
+          <p class="faq-answer">Payment can be made via Venmo, Cash App, Zelle, or cash upon delivery. Payment details will be provided in your order confirmation email.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">🎉 How far in advance should I book catering?</h3>
+          <p class="faq-answer">We recommend booking catering services at least 2-4 weeks in advance for best availability. However, we can sometimes accommodate last-minute requests - just reach out!</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">♻️ Are the containers reusable?</h3>
+          <p class="faq-answer">Yes! Our meal containers are microwave and dishwasher safe. You can reuse them or recycle them responsibly.</p>
+        </div>
+        
+        <div class="faq-item">
+          <h3 class="faq-question">📱 How do I contact Chef Papi directly?</h3>
+          <p class="faq-answer">You can email us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0e7a666b6d666b68636a62626d4e69636f6762206d6163">[email&#160;protected]</a> or message us on Instagram/Facebook. We typically respond within 24 hours!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catering Inquiry Section -->
+  <section id="catering" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Book Your Catering Event</h2>
+        <p class="section-subtitle">Let's create an unforgettable culinary experience for your special occasion</p>
+      </div>
+      
+      <div class="modal-content" style="box-shadow: var(--shadow-lg);">
+        <div id="cateringAlert"></div>
+        
+        <form id="cateringForm">
+          <div class="form-group">
+            <label for="cateringName">Full Name *</label>
+            <input type="text" id="cateringName" name="cateringName" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cateringEmail">Email Address *</label>
+            <input type="email" id="cateringEmail" name="cateringEmail" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cateringPhone">Phone Number *</label>
+            <input type="tel" id="cateringPhone" name="cateringPhone" required placeholder="(555) 123-4567">
+          </div>
+
+          <div class="form-group">
+            <label for="eventType">Event Type *</label>
+            <select id="eventType" name="eventType" required>
+              <option value="">Select event type...</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Birthday Party">Birthday Party</option>
+              <option value="Corporate Event">Corporate Event</option>
+              <option value="Baby Shower">Baby Shower</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Graduation">Graduation</option>
+              <option value="Private Dinner">Private Dinner</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDate">Event Date *</label>
+            <input type="date" id="eventDate" name="eventDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="guestCount">Expected Guest Count *</label>
+            <input type="number" id="guestCount" name="guestCount" required min="1" placeholder="50">
+          </div>
+
+          <div class="form-group">
+            <label for="cateringDetails">Tell Us About Your Event *</label>
+            <textarea id="cateringDetails" name="cateringDetails" required placeholder="Describe your vision, dietary restrictions, budget range, and any specific requests..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" id="cateringSubmitBtn" style="width: 100%;">Submit Catering Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeOrderModal()">&times;</span>
+      <h2 class="modal-title" id="modalTitle">Order for Tasty Tuesday</h2>
+      
+      <div id="orderAlert"></div>
+      
+      <form id="orderForm">
+        <input type="hidden" id="orderDay" name="orderDay">
+        <input type="hidden" id="orderDate" name="orderDate">
+        
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" name="customerName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">Email Address *</label>
+          <input type="email" id="customerEmail" name="customerEmail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Phone Number *</label>
+          <input type="tel" id="customerPhone" name="customerPhone" required placeholder="(555) 123-4567">
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryAddress">Delivery Address *</label>
+          <input type="text" id="deliveryAddress" name="deliveryAddress" required placeholder="123 Main St, City, State, ZIP">
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Number of Meals *</label>
+          <select id="quantity" name="quantity" required onchange="updateTotal()">
+            <option value="1">1 Meal - $20</option>
+            <option value="2">2 Meals - $40</option>
+            <option value="3">3 Meals - $60</option>
+            <option value="4">4 Meals - $80</option>
+            <option value="5">5 Meals - $100</option>
+            <option value="10">10 Meals (2 weeks) - $200</option>
+            <option value="15">15 Meals (3 weeks) - $300</option>
+            <option value="20">20 Meals (4 weeks - Meal Prep) - $400</option>
+            <option value="bulk">Bulk Order (Contact for pricing)</option>
+          </select>
+          <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.5rem;">💡 Order 20 meals for 4 weeks of meal prep and save with promo code!</p>
+        </div>
+
+        <div class="form-group">
+          <label for="promoCode">Promo Code (optional)</label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="promoCode" name="promoCode" placeholder="Enter promo code" style="flex: 1;">
+            <button type="button" class="btn" onclick="applyPromoCode()" style="width: auto; padding: 1rem 2rem;">Apply</button>
+          </div>
+          <p id="promoMessage" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+        </div>
+
+        <div class="form-group">
+          <label>Side Choice *</label>
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" id="cabbage" name="sideChoice" value="Cabbage" required>
+              <label for="cabbage">🥬 Cabbage</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" id="greenBeans" name="sideChoice" value="Green Beans" required>
+              <label for="greenBeans">🫘 Green Beans</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-display">
+          <p class="price-label">Total Amount</p>
+          <p class="price-amount" id="orderTotalDisplay">$20</p>
+          <p id="discountDisplay" style="color: var(--success); font-weight: 600; margin-top: 0.5rem; display: none;"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="specialInstructions">Special Instructions (optional)</label>
+          <textarea id="specialInstructions" name="specialInstructions" placeholder="Any allergies, preferences, or special requests..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="orderSubmitBtn" style="width: 100%;">Place Order</button>
+        <button type="button" class="btn btn-secondary" onclick="showOrderHistory()" style="width: 100%; margin-top: 1rem; background: var(--light); color: var(--secondary); border: 2px solid var(--secondary);">View My Order History</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div id="orderHistoryModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeOrderHistory()">&times;</span>
+      <h2 class="modal-title">Your Order History</h2>
+      
+      <div class="form-group">
+        <label for="historyContact">Enter your email or phone to view orders:</label>
+        <input type="text" id="historyContact" placeholder="email@example.com or (555) 123-4567">
+        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="loadOrderHistory()">Load Orders</button>
+      </div>
+      
+      <div id="orderHistoryContent"></div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closePaymentModal()">&times;</span>
+      <h2 class="modal-title">💳 Payment Options</h2>
+      
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <p style="font-size: 1.2rem; color: var(--gray);">Choose your preferred payment method</p>
+        <div class="price-display" style="margin-top: 1.5rem;">
+          <p class="price-label">Amount Due</p>
+          <p class="price-amount" id="paymentAmount">$20</p>
+        </div>
+      </div>
+
+      <div class="payment-methods">
+        <div class="payment-method" onclick="selectPayment('venmo')">
+          <div class="payment-icon">💙</div>
+          <h4>Venmo</h4>
+          <p>@ChefPapiCxx</p>
+        </div>
+
+        <div class="payment-method" onclick="selectPayment('cashapp')">
+          <div class="payment-icon">💚</div>
+          <h4>Cash App</h4>
+          <p>$ChefPapiC</p>
+        </div>
+
+        <div class="payment-method" onclick="selectPayment('zelle')">
+          <div class="payment-icon">💜</div>
+          <h4>Zelle</h4>
+          <p>(301) 448-3475</p>
+        </div>
+
+        <div class="payment-method" onclick="selectPayment('applepay')">
+          <div class="payment-icon">🍎</div>
+          <h4>Apple Pay</h4>
+          <p>Tap to pay</p>
+        </div>
+      </div>
+
+      <div id="paymentInstructions" style="display: none; margin-top: 2rem; padding: 1.5rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+        <h4 style="color: var(--primary); margin-bottom: 1rem;">Payment Instructions:</h4>
+        <div id="paymentInstructionsContent"></div>
+      </div>
+
+      <button class="btn" style="width: 100%; margin-top: 2rem;" onclick="confirmPayment()">
+        I've Completed Payment
+      </button>
+
+      <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.9rem;">
+        You can also pay cash upon delivery
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <h3>Chef Papi's Catering</h3>
+      <p>Premium Catering Services & Weekly Meal Delivery</p>
+      <div class="footer-links">
+        <a href="/cdn-cgi/l/email-protection#d9adb1bcbab1bcbfb4bdb5b5ba99beb4b8b0b5f7bab6b4">📧 <span class="__cf_email__" data-cfemail="e7938f82848f82818a838b8b84a7808a868e8bc984888a">[email&#160;protected]</span></a>
+      </div>
+      
+      <div style="margin: 2rem 0; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: center;">
+        <a href="https://instagram.com/chefpapiscatering" target="_blank" class="social-link" style="font-size: 2.5rem; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📸</a>
+        <a href="https://tiktok.com/@chefpapiscatering" target="_blank" class="social-link" style="font-size: 2.5rem; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🎵</a>
+        <a href="https://facebook.com/chefpapiscatering" target="_blank" class="social-link" style="font-size: 2.5rem; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📘</a>
+        <a href="sms:+15551234567?&body=Hi%20Chef%20Papi!" class="social-link" style="font-size: 2.5rem; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'" title="Text us">💬</a>
+      </div>
+      
+      <p style="font-size: 0.95rem; margin-top: 1rem; opacity: 0.8;">
+        📍 Serving the local area with love and flavor<br>
+        🕐 Order deadlines: 3 days before delivery
+      </p>
+      
+      <p style="margin-top: 2rem; opacity: 0.7;">© 2026 Chef Papi's Catering. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ============================================
+    // CONFIGURATION
+    // ============================================
+    
+    const CONFIG = {
+      email: 'thechefmdllc@gmail.com',
+      meals: {
+        tuesday: {
+          date: '2026-02-17',
+          displayDate: 'February 17, 2026',
+          cutoffDate: '2026-02-14', // 3 days prior
+          price: 20,
+          name: 'Tasty Tuesday'
+        },
+        friday: {
+          date: '2026-02-20',
+          displayDate: 'February 20, 2026',
+          cutoffDate: '2026-02-17', // 3 days prior
+          price: 20,
+          name: 'Foodie Friday'
+        }
+      },
+      promoCodes: {
+        'MEALPREP25': { 
+          discount: 25, 
+          type: 'percent', 
+          description: '25% off meal prep - First time customers only',
+          minQuantity: 20,
+          applicableFor: 'mealprep'
+        }
+      }
+    };
+
+    let appliedPromo = null;
+
+    // ============================================
+    // DEADLINE CHECKING
+    // ============================================
+    
+    function applyPromoCode() {
+      const promoInput = document.getElementById('promoCode');
+      const promoMessage = document.getElementById('promoMessage');
+      const code = promoInput.value.trim().toUpperCase();
+      const quantity = parseInt(document.getElementById('quantity').value);
+      
+      if (!code) {
+        promoMessage.style.color = 'var(--error)';
+        promoMessage.textContent = 'Please enter a promo code';
+        return;
+      }
+      
+      if (CONFIG.promoCodes[code]) {
+        const promo = CONFIG.promoCodes[code];
+        
+        // Check if it's for meal prep (20+ meals)
+        if (promo.minQuantity && quantity < promo.minQuantity) {
+          appliedPromo = null;
+          promoMessage.style.color = 'var(--error)';
+          promoMessage.textContent = `This code requires ${promo.minQuantity} meals minimum for meal prep orders`;
+          updateTotal();
+          return;
+        }
+        
+        // Check if customer has ordered before (simple check via localStorage)
+        const previousOrders = JSON.parse(localStorage.getItem('chefPapiOrders') || '[]');
+        const email = document.getElementById('customerEmail').value;
+        const hasOrderedBefore = previousOrders.some(order => order.email === email);
+        
+        if (hasOrderedBefore && promo.applicableFor === 'mealprep') {
+          appliedPromo = null;
+          promoMessage.style.color = 'var(--error)';
+          promoMessage.textContent = 'This code is for first-time meal prep customers only';
+          updateTotal();
+          return;
+        }
+        
+        // Apply promo
+        appliedPromo = { code, ...promo };
+        promoMessage.style.color = 'var(--success)';
+        promoMessage.textContent = `✓ ${appliedPromo.description} applied!`;
+        updateTotal();
+      } else {
+        appliedPromo = null;
+        promoMessage.style.color = 'var(--error)';
+        promoMessage.textContent = 'Invalid promo code';
+        updateTotal();
+      }
+    }
+    
+    function checkDeadline(mealDay) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0); // Set to start of day for comparison
+      
+      const cutoffDate = new Date(CONFIG.meals[mealDay].cutoffDate);
+      cutoffDate.setHours(23, 59, 59, 999); // End of cutoff day
+      
+      return now <= cutoffDate;
+    }
+
+    function updateDeadlineDisplays() {
+      // Tuesday
+      const tuesdayBtn = document.getElementById('tuesdayOrderBtn');
+      const tuesdayDeadline = document.getElementById('tuesdayDeadline');
+      
+      if (!checkDeadline('tuesday')) {
+        tuesdayBtn.disabled = true;
+        tuesdayBtn.textContent = 'Orders Closed for This Week';
+        tuesdayDeadline.style.background = 'rgba(239, 68, 68, 0.3)';
+        tuesdayDeadline.textContent = '⏰ Orders Closed';
+      }
+      
+      // Friday
+      const fridayBtn = document.getElementById('fridayOrderBtn');
+      const fridayDeadline = document.getElementById('fridayDeadline');
+      
+      if (!checkDeadline('friday')) {
+        fridayBtn.disabled = true;
+        fridayBtn.textContent = 'Orders Closed for This Week';
+        fridayDeadline.style.background = 'rgba(239, 68, 68, 0.3)';
+        fridayDeadline.textContent = '⏰ Orders Closed';
+      }
+    }
+
+    // ============================================
+    // TOTAL CALCULATOR
+    // ============================================
+    
+    function updateTotal() {
+      const quantitySelect = document.getElementById('quantity');
+      const quantity = quantitySelect.value === 'bulk' ? 'bulk' : parseInt(quantitySelect.value);
+      const priceDisplay = document.getElementById('orderTotalDisplay');
+      const discountDisplay = document.getElementById('discountDisplay');
+      
+      if (quantity === 'bulk') {
+        priceDisplay.textContent = 'Contact for pricing';
+        priceDisplay.style.fontSize = '1.8rem';
+        if (discountDisplay) discountDisplay.style.display = 'none';
+        return 0;
+      }
+      
+      let subtotal = quantity * 20;
+      let discount = 0;
+      
+      if (appliedPromo) {
+        if (appliedPromo.type === 'dollar') {
+          discount = appliedPromo.discount;
+        } else if (appliedPromo.type === 'percent') {
+          discount = Math.round(subtotal * (appliedPromo.discount / 100));
+        }
+      }
+      
+      const total = subtotal - discount;
+      
+      priceDisplay.textContent = `$${total}`;
+      priceDisplay.style.fontSize = '2.5rem';
+      
+      if (discountDisplay) {
+        if (discount > 0) {
+          discountDisplay.textContent = `🎉 You save $${discount}! (Original: $${subtotal})`;
+          discountDisplay.style.display = 'block';
+        } else {
+          discountDisplay.style.display = 'none';
+        }
+      }
+      
+      return total;
+    }
+
+    // ============================================
+    // PAYMENT MODAL
+    // ============================================
+    
+    let currentOrderData = null;
+    let selectedPaymentMethod = null;
+
+    function openPaymentModal(orderData) {
+      currentOrderData = orderData;
+      const modal = document.getElementById('paymentModal');
+      const amountDisplay = document.getElementById('paymentAmount');
+      
+      amountDisplay.textContent = orderData.total;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      selectedPaymentMethod = null;
+      document.getElementById('paymentInstructions').style.display = 'none';
+      document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+    }
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      
+      // Update visual selection
+      document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      
+      // Show instructions
+      const instructionsDiv = document.getElementById('paymentInstructions');
+      const contentDiv = document.getElementById('paymentInstructionsContent');
+      
+      const instructions = {
+        venmo: `
+          <ol style="margin: 0; padding-left: 1.5rem;">
+            <li style="margin-bottom: 0.5rem;">Open Venmo app</li>
+            <li style="margin-bottom: 0.5rem;">Search for <strong>@ChefPapiCxx</strong></li>
+            <li style="margin-bottom: 0.5rem;">Send <strong>${currentOrderData.total}</strong></li>
+            <li style="margin-bottom: 0.5rem;">Add note: "Order #${Date.now()}"</li>
+          </ol>
+        `,
+        cashapp: `
+          <ol style="margin: 0; padding-left: 1.5rem;">
+            <li style="margin-bottom: 0.5rem;">Open Cash App</li>
+            <li style="margin-bottom: 0.5rem;">Search for <strong>$ChefPapiC</strong></li>
+            <li style="margin-bottom: 0.5rem;">Send <strong>${currentOrderData.total}</strong></li>
+            <li style="margin-bottom: 0.5rem;">Add note: "Order #${Date.now()}"</li>
+          </ol>
+        `,
+        zelle: `
+          <ol style="margin: 0; padding-left: 1.5rem;">
+            <li style="margin-bottom: 0.5rem;">Open your bank app or Zelle</li>
+            <li style="margin-bottom: 0.5rem;">Send to: <strong>(301) 448-3475</strong></li>
+            <li style="margin-bottom: 0.5rem;">Amount: <strong>${currentOrderData.total}</strong></li>
+            <li style="margin-bottom: 0.5rem;">Add note: "Order #${Date.now()}"</li>
+          </ol>
+        `,
+        applepay: `
+          <ol style="margin: 0; padding-left: 1.5rem;">
+            <li style="margin-bottom: 0.5rem;">Request sent! We'll send you an Apple Pay request</li>
+            <li style="margin-bottom: 0.5rem;">Check your email or Messages for the payment request</li>
+            <li style="margin-bottom: 0.5rem;">Amount: <strong>${currentOrderData.total}</strong></li>
+            <li style="margin-bottom: 0.5rem;">Tap to approve payment</li>
+          </ol>
+        `
+      };
+      
+      contentDiv.innerHTML = instructions[method];
+      instructionsDiv.style.display = 'block';
+    }
+
+    function confirmPayment() {
+      if (!selectedPaymentMethod) {
+        alert('Please select a payment method first');
+        return;
+      }
+      
+      // Add payment method to order data
+      currentOrderData.paymentMethod = selectedPaymentMethod.charAt(0).toUpperCase() + selectedPaymentMethod.slice(1);
+      currentOrderData.paymentStatus = 'Pending Confirmation';
+      
+      // Save updated order
+      saveOrder(currentOrderData);
+      
+      // Close payment modal
+      closePaymentModal();
+      
+      // Show final success message
+      showAlert('orderAlert', 
+        `✅ Payment recorded! We'll confirm your ${selectedPaymentMethod.charAt(0).toUpperCase() + selectedPaymentMethod.slice(1)} payment and send you a confirmation once verified.<br><br>
+        Thank you for your order! 🎉`, 
+        'success'
+      );
+      
+      setTimeout(() => {
+        closeOrderModal();
+      }, 4000);
+    }
+
+    // ============================================
+    // MODAL HANDLERS
+    // ============================================
+    
+    function openOrderModal(day) {
+      if (!checkDeadline(day)) {
+        alert(`Sorry, orders for ${CONFIG.meals[day].name} are closed. Please order by ${CONFIG.meals[day].cutoffDate}!`);
+        return;
+      }
+      
+      const modal = document.getElementById('orderModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const orderDayInput = document.getElementById('orderDay');
+      const orderDateInput = document.getElementById('orderDate');
+      
+      modalTitle.textContent = `Order for ${CONFIG.meals[day].name}`;
+      orderDayInput.value = day;
+      orderDateInput.value = CONFIG.meals[day].date;
+      
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('orderForm').reset();
+      document.getElementById('orderAlert').innerHTML = '';
+    }
+
+    function showOrderHistory() {
+      closeOrderModal();
+      document.getElementById('orderHistoryModal').classList.add('active');
+    }
+
+    function closeOrderHistory() {
+      document.getElementById('orderHistoryModal').classList.remove('active');
+      document.getElementById('orderHistoryContent').innerHTML = '';
+      document.getElementById('historyContact').value = '';
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+      if (e.target === this) closeOrderModal();
+    });
+    
+    document.getElementById('orderHistoryModal').addEventListener('click', function(e) {
+      if (e.target === this) closeOrderHistory();
+    });
+
+    // ============================================
+    // ALERT SYSTEM
+    // ============================================
+    
+    function showAlert(elementId, message, type = 'success') {
+      const alertDiv = document.getElementById(elementId);
+      alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          alertDiv.innerHTML = '';
+        }, 8000);
+      }
+    }
+
+    // ============================================
+    // FORM SUBMISSIONS
+    // ============================================
+    
+    // Order Form
+    document.getElementById('orderForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('orderSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+      
+      const day = document.getElementById('orderDay').value;
+      
+      if (!checkDeadline(day)) {
+        showAlert('orderAlert', `Sorry, orders for ${CONFIG.meals[day].name} are closed!`, 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Place Order';
+        return;
+      }
+      
+      const quantitySelect = document.getElementById('quantity');
+      const quantity = quantitySelect.value === 'bulk' ? 'bulk' : parseInt(quantitySelect.value);
+      const finalTotal = quantity === 'bulk' ? 'Bulk pricing (contact)' : `$${updateTotal()}`;
+      
+      const orderData = {
+        timestamp: new Date().toISOString(),
+        type: 'Meal Order',
+        mealDay: CONFIG.meals[day].name,
+        mealDate: CONFIG.meals[day].displayDate,
+        name: document.getElementById('customerName').value,
+        email: document.getElementById('customerEmail').value,
+        phone: document.getElementById('customerPhone').value,
+        deliveryAddress: document.getElementById('deliveryAddress').value,
+        quantity: quantity,
+        sideChoice: document.querySelector('input[name="sideChoice"]:checked').value,
+        specialInstructions: document.getElementById('specialInstructions').value || 'None',
+        promoCode: appliedPromo ? appliedPromo.code : 'None',
+        discount: appliedPromo ? (appliedPromo.type === 'dollar' ? `$${appliedPromo.discount}` : `${appliedPromo.discount}%`) : '$0',
+        total: finalTotal
+      };
+      
+      try {
+        saveOrder(orderData);
+        await sendToGoogleSheets(orderData);
+        
+        showAlert('orderAlert', 
+          `🎉 Order confirmed for ${CONFIG.meals[day].name}! You'll receive your meal on ${CONFIG.meals[day].displayDate}.<br><br>
+          Order ID: ${Date.now()}`, 
+          'success'
+        );
+        
+        // Open payment modal
+        setTimeout(() => {
+          document.getElementById('orderAlert').innerHTML = '';
+          openPaymentModal(orderData);
+        }, 2000);
+        
+      } catch (error) {
+        showAlert('orderAlert', 'There was an error submitting your order. Please try again or contact us directly.', 'error');
+        console.error('Order submission error:', error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Place Order';
+      }
+    });
+
+    // Catering Form
+    document.getElementById('cateringForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('cateringSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      const inquiryData = {
+        timestamp: new Date().toISOString(),
+        type: 'Catering Inquiry',
+        name: document.getElementById('cateringName').value,
+        email: document.getElementById('cateringEmail').value,
+        phone: document.getElementById('cateringPhone').value,
+        eventType: document.getElementById('eventType').value,
+        eventDate: document.getElementById('eventDate').value,
+        guestCount: document.getElementById('guestCount').value,
+        details: document.getElementById('cateringDetails').value
+      };
+      
+      try {
+        await sendToGoogleSheets(inquiryData);
+        
+        showAlert('cateringAlert', 
+          '✅ Inquiry submitted successfully! We\'ll contact you within 24 hours to discuss your event details.', 
+          'success'
+        );
+        
+        document.getElementById('cateringForm').reset();
+        
+      } catch (error) {
+        showAlert('cateringAlert', 'There was an error submitting your inquiry. Please email us directly.', 'error');
+        console.error('Catering submission error:', error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Catering Inquiry';
+      }
+    });
+
+    // ============================================
+    // GOOGLE SHEETS INTEGRATION
+    // ============================================
+    
+    async function sendToGoogleSheets(data) {
+      const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+      
+      console.log('Data to be sent to Google Sheets:', data);
+      console.log(`📧 Email notification would be sent to: ${CONFIG.email}`);
+      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      return { success: true };
+    }
+
+    // ============================================
+    // LOCAL STORAGE
+    // ============================================
+    
+    function saveOrder(orderData) {
+      const orders = JSON.parse(localStorage.getItem('chefPapiOrders') || '[]');
+      orders.push(orderData);
+      localStorage.setItem('chefPapiOrders', JSON.stringify(orders));
+    }
+
+    function getOrdersByContact(contact) {
+      const orders = JSON.parse(localStorage.getItem('chefPapiOrders') || '[]');
+      return orders.filter(order => 
+        order.email === contact || order.phone === contact
+      );
+    }
+
+    function loadOrderHistory() {
+      const contact = document.getElementById('historyContact').value.trim();
+      
+      if (!contact) {
+        alert('Please enter your email or phone number');
+        return;
+      }
+      
+      const orders = getOrdersByContact(contact);
+      const contentDiv = document.getElementById('orderHistoryContent');
+      
+      if (orders.length === 0) {
+        contentDiv.innerHTML = '<p style="text-align: center; color: var(--gray); margin-top: 2rem;">No orders found for this contact.</p>';
+        return;
+      }
+      
+      let html = '<div style="margin-top: 2rem;">';
+      
+      orders.reverse().forEach((order, index) => {
+        const date = new Date(order.timestamp);
+        html += `
+          <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem; border-left: 4px solid var(--primary);">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Order #${orders.length - index}</h4>
+            <p><strong>Date:</strong> ${date.toLocaleDateString()} at ${date.toLocaleTimeString()}</p>
+            <p><strong>Meal:</strong> ${order.mealDay} - ${order.mealDate}</p>
+            <p><strong>Quantity:</strong> ${order.quantity || 1} meal(s)</p>
+            <p><strong>Side:</strong> ${order.sideChoice}</p>
+            ${order.deliveryAddress ? `<p><strong>Delivery to:</strong> ${order.deliveryAddress}</p>` : ''}
+            <p><strong>Total:</strong> ${order.total}</p>
+            ${order.specialInstructions !== 'None' ? `<p><strong>Notes:</strong> ${order.specialInstructions}</p>` : ''}
+          </div>
+        `;
+      });
+      
+      html += '</div>';
+      contentDiv.innerHTML = html;
+    }
+
+    // ============================================
+    // SMOOTH SCROLLING
+    // ============================================
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    
+    // Gallery Images - These will be loaded from the images folder
+    const GALLERY_IMAGES = [
+      'images/IMG_0001.jpeg',
+      'images/IMG_0098.jpeg',
+      'images/IMG_0207.jpeg',
+      'images/IMG_0228.jpeg',
+      'images/IMG_0276.jpeg',
+      'images/IMG_0341.jpeg',
+      'images/IMG_0377.jpeg',
+      'images/IMG_0495.jpeg',
+      'images/IMG_0508.jpeg',
+      'images/IMG_0597.jpeg',
+      'images/IMG_0713.jpeg',
+      'images/IMG_9935.jpeg',
+      'images/IMG_9986.jpeg'
+    ];
+
+    // Horizontal Gallery Scrolling
+    function scrollGallery(direction) {
+      const gallery = document.getElementById('photoGallery');
+      const scrollAmount = 420; // Photo width + gap
+      
+      if (direction === 'left') {
+        gallery.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        gallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+
+    // Load gallery images
+    function loadGalleryImages() {
+      const gallery = document.getElementById('photoGallery');
+      
+      GALLERY_IMAGES.forEach((imgSrc, index) => {
+        const photoDiv = document.createElement('div');
+        photoDiv.className = 'gallery-photo';
+        
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = `Chef Papi's Culinary Creation ${index + 1}`;
+        img.loading = 'lazy';
+        
+        // Add click handler to view full size
+        photoDiv.onclick = () => {
+          window.open(imgSrc, '_blank');
+        };
+        
+        photoDiv.appendChild(img);
+        gallery.appendChild(photoDiv);
+      });
+    }
+    
+    // Initialize everything
+    updateDeadlineDisplays();
+    loadGalleryImages();
+    setInterval(updateDeadlineDisplays, 3600000); // Check every hour
+    
+    console.log('🍽️ Chef Papi\'s Catering - Website Ready!');
+    console.log('Meal Dates:', CONFIG.meals);
+    console.log('Gallery Images:', GALLERY_IMAGES.length);
+  </script>
+
+  <!-- 
+  ============================================
+  GOOGLE SHEETS SETUP INSTRUCTIONS
+  ============================================
+  
+  Follow these steps to enable Google Sheets integration:
+  
+  1. Go to https://script.google.com
+  2. Click "New Project"
+  3. Paste this code:
+  
+  ```javascript
+  function doPost(e) {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const data = JSON.parse(e.postData.contents);
+    
+    // Add row to sheet
+    const row = [
+      new Date(data.timestamp),
+      data.type,
+      data.name,
+      data.email,
+      data.phone,
+      data.deliveryAddress || '',
+      data.mealDay || data.eventType || '',
+      data.mealDate || data.eventDate || '',
+      data.quantity || '',
+      data.sideChoice || data.guestCount || '',
+      data.total || '',
+      data.specialInstructions || data.details || ''
+    ];
+    
+    sheet.appendRow(row);
+    
+    // Send email notification
+    const subject = data.type === 'Meal Order' 
+      ? `New ${data.mealDay} Order from ${data.name}` 
+      : `New Catering Inquiry from ${data.name}`;
+    
+    let body = `New ${data.type} received!\n\n`;
+    for (let key in data) {
+      body += `${key}: ${data[key]}\n`;
+    }
+    
+    MailApp.sendEmail({
+      to: 'thechefmdllc@gmail.com',
+      subject: subject,
+      body: body
+    });
+    
+    return ContentService.createTextOutput(JSON.stringify({success: true}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  ```
+  
+  4. Click "Deploy" > "New deployment"
+  5. Select "Web app"
+  6. Execute as:
